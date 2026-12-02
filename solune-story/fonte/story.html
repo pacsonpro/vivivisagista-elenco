@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Solune Story</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html,body{margin:0;padding:0;background:#efe3d4;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#efe3d4;}
+  #cam{position:absolute;inset:0;transform-origin:50% 42%;}
+  .layer{position:absolute;inset:0;}
+  #bg{background:
+      radial-gradient(1200px 1300px at 55% 40%, #f8efe4 0%, #f1e4d3 45%, #e4d0b8 100%);}
+  svg{position:absolute;left:0;top:0;overflow:visible;}
+  #mark{top:60px;}
+  .txt{margin-top:60px;}
+  .txt{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;}
+  #word{top:798px;font-family:'Italiana',serif;font-size:214px;line-height:1;letter-spacing:.07em;padding-left:.07em;}
+  #word span{display:inline-block;position:relative;color:transparent;
+     -webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;}
+  #ostar{position:absolute;left:50%;top:52%;width:34px;height:34px;margin:-17px 0 0 -17px;}
+  #sub{top:1036px;font-family:'Jost',sans-serif;font-weight:300;font-size:33px;color:#8b6a44;}
+  #tag{top:1150px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:60px;
+       line-height:88px;color:#87653f;letter-spacing:.07em;}
+  #tag span{display:inline-block;margin:0 .14em;}
+  #cta{top:1450px;}
+  #pill{display:inline-block;padding:22px 52px;border:1.5px solid rgba(150,112,62,.75);border-radius:60px;
+        font-family:'Jost',sans-serif;font-weight:400;font-size:30px;letter-spacing:.32em;color:#7d5c37;
+        background:rgba(255,250,243,.35);position:relative;overflow:hidden;}
+  #pill .sheen{position:absolute;top:-20px;bottom:-20px;width:120px;left:-200px;
+        background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);}
+  #handle{top:1572px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;color:#8b6a44;letter-spacing:.06em;}
+  #grain{opacity:.07;mix-blend-mode:multiply;}
+  #vig{background:radial-gradient(1100px 1500px at 50% 45%, transparent 55%, rgba(120,85,50,.20) 100%);}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="cam">
+  <div class="layer" id="bg"></div>
+
+  <!-- light beams -->
+  <svg id="beams" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><filter id="bb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter></defs>
+    <g filter="url(#bb)" id="beamg" opacity=".55">
+      <rect x="-400" y="300" width="2200" height="130" fill="#fffaf1" transform="rotate(-32 540 960)"/>
+      <rect x="-400" y="620" width="2200" height="70" fill="#fffaf1" transform="rotate(-32 540 960)"/>
+      <rect x="-400" y="1050" width="2200" height="160" fill="#fffaf1" transform="rotate(-32 540 960)"/>
+    </g>
+  </svg>
+
+  <!-- leaf shadows -->
+  <svg id="leaves" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><filter id="lb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <g id="leafg" filter="url(#lb)" fill="#6d4f30" opacity=".15"></g>
+  </svg>
+
+  <!-- dried flower sprig (foreground, top-left) -->
+  <svg id="sprig" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><filter id="sb"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+    <g id="sprigg" filter="url(#sb)"></g>
+  </svg>
+
+  <!-- bokeh dust -->
+  <svg id="dust" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="dustg"></g></svg>
+
+  <!-- chains -->
+  <svg id="chains" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#8d6631"/><stop offset=".25" stop-color="#d9b874"/>
+        <stop offset=".45" stop-color="#9c7339"/><stop offset=".7" stop-color="#f0d79f"/>
+        <stop offset="1" stop-color="#a47a3e"/>
+      </linearGradient>
+      <linearGradient id="gSilver" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#9a9a9c"/><stop offset=".3" stop-color="#ececec"/>
+        <stop offset=".55" stop-color="#a9a9ab"/><stop offset=".8" stop-color="#f7f7f7"/>
+        <stop offset="1" stop-color="#9d9d9f"/>
+      </linearGradient>
+      <filter id="cs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <g id="chainShadow" filter="url(#cs)" opacity=".28" transform="translate(10 16)">
+      <path class="cp" d="M 1130 1395 C 980 1560, 860 1650, 700 1700 S 420 1790, 230 1960" stroke="#6b4b2a" stroke-width="10" fill="none"/>
+      <path class="cp" d="M 1130 1500 C 1000 1640, 900 1720, 760 1770 S 520 1850, 380 1960" stroke="#6b4b2a" stroke-width="9" fill="none"/>
+    </g>
+    <path id="silver" class="cp" d="M 1130 1500 C 1000 1640, 900 1720, 760 1770 S 520 1850, 380 1960" stroke="url(#gSilver)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path id="silverHi" class="cp" d="M 1130 1500 C 1000 1640, 900 1720, 760 1770 S 520 1850, 380 1960" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.6" fill="none" transform="translate(-1 -2)"/>
+    <path id="gold" class="cp" d="M 1130 1395 C 980 1560, 860 1650, 700 1700 S 420 1790, 230 1960" stroke="url(#gGold)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path id="goldHi" class="cp" d="M 1130 1395 C 980 1560, 860 1650, 700 1700 S 420 1790, 230 1960" stroke="#fff4d6" stroke-opacity=".8" stroke-width="1.8" fill="none" transform="translate(-1 -2.5)"/>
+    <g id="glint"></g>
+  </svg>
+
+  <!-- logo mark -->
+  <svg id="mark" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="lGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e6c98e"/><stop offset=".45" stop-color="#b08546"/><stop offset="1" stop-color="#d7b677"/>
+      </linearGradient>
+      <linearGradient id="lSilver" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset="0" stop-color="#ffffff"/><stop id="ms1" offset=".4" stop-color="#cfcfd1"/>
+        <stop id="ms2" offset=".55" stop-color="#ffffff"/><stop id="ms3" offset=".7" stop-color="#b3b3b5"/>
+        <stop offset="1" stop-color="#a2a2a5"/>
+      </linearGradient>
+      <mask id="moonMask">
+        <rect x="0" y="0" width="1080" height="1920" fill="white"/>
+        <circle cx="618" cy="552" r="76" fill="black"/>
+      </mask>
+      <mask id="moonMask2">
+        <rect x="0" y="0" width="1080" height="1920" fill="white"/>
+        <circle cx="603" cy="557" r="80" fill="black"/>
+      </mask>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <radialGradient id="flareG"><stop offset="0" stop-color="#fffaf0" stop-opacity="1"/><stop offset=".25" stop-color="#f4dcab" stop-opacity=".7"/><stop offset="1" stop-color="#e9c98f" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="markg" transform-origin="540 560">
+      <!-- vertical line -->
+      <line id="vUp" x1="540" y1="560" x2="540" y2="395" stroke="#b8904f" stroke-width="2.4" stroke-linecap="round"/>
+      <line id="vDn" x1="540" y1="560" x2="540" y2="725" stroke="#b8904f" stroke-width="2.4" stroke-linecap="round"/>
+      <!-- sun -->
+      <g id="rays"></g>
+      <path id="sunArc" d="M 528 488 A 72 72 0 0 0 528 632" stroke="url(#lGold)" stroke-width="5" fill="none" stroke-linecap="round" transform="translate(-0 0)"/>
+      <!-- moon -->
+      <g id="moon">
+        <circle cx="590" cy="560" r="86" fill="url(#lSilver)" mask="url(#moonMask)"/>
+        <circle cx="574" cy="562" r="80" fill="none" stroke="#c4c4c6" stroke-width="2.2" mask="url(#moonMask2)" opacity=".9"/>
+      </g>
+      <!-- stars -->
+      <path id="starTop" fill="url(#lGold)"/>
+      <path id="starBot" fill="url(#lGold)"/>
+      <circle id="flare" cx="540" cy="560" r="160" fill="url(#flareG)"/>
+    </g>
+    <!-- divider -->
+    <line id="divL" x1="540" y1="1372" x2="420" y2="1372" stroke="#a88353" stroke-width="2"/>
+    <line id="divR" x1="540" y1="1372" x2="660" y2="1372" stroke="#a88353" stroke-width="2"/>
+    <path id="divStar" fill="url(#lGold)"/>
+  </svg>
+
+  <div class="txt" id="word"><span>S</span><span>O<svg id="ostar" viewBox="-17 -17 34 34" width="34" height="34"><path id="ostarP" fill="#b58a4c"/></svg></span><span>L</span><span>U</span><span>N</span><span>E</span></div>
+  <div class="txt" id="sub">SEMIJOIAS</div>
+  <div class="txt" id="tag"><div id="tag1"><span>Dois</span><span>brilhos,</span><span>uma</span><span>só</span><span>essência:</span></div><div id="tag2"><span>a</span><span>sua.</span></div></div>
+  <div class="txt" id="cta"><div id="pill">CONHEÇA A COLEÇÃO<i class="sheen"></i></div></div>
+  <div class="txt" id="handle">@solune_joias</div>
+
+  <!-- full-frame glare sweep -->
+  <div class="layer" id="glare" style="background:linear-gradient(115deg,transparent 40%,rgba(255,246,226,.55) 50%,transparent 60%);background-size:300% 100%;"></div>
+ </div>
+ <div class="layer" id="vig"></div>
+ <svg class="layer" id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+</div>
+
+<script>
+const DUR = 15;
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P = (t,a,b)=>clamp((t-a)/(b-a));
+const eOut = x=>1-Math.pow(1-x,3);
+const eOut5 = x=>1-Math.pow(1-x,5);
+const eIO = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack = x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rnd(s){ s=Math.sin(s*127.1)*43758.5453; return s-Math.floor(s); }
+
+function starD(cx,cy,r,k=.13){
+  const c=r*k;
+  return `M${cx},${cy-r} Q${cx+c},${cy-c} ${cx+r},${cy} Q${cx+c},${cy+c} ${cx},${cy+r} Q${cx-c},${cy+c} ${cx-r},${cy} Q${cx-c},${cy-c} ${cx},${cy-r}Z`;
+}
+
+/* ---------- build static pieces ---------- */
+// sun rays (left side)
+const rays=[];
+(function(){
+  const g=$('rays'), cx=528, cy=560, n=17;
+  for(let i=0;i<n;i++){
+    const ang = (102 + i*(156/(n-1))) * Math.PI/180;   // pointing left
+    const long = i%2===0;
+    const r0 = 84, r1 = long? 132 : 108;
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('stroke','url(#lGold)'); l.setAttribute('stroke-width', long?2.6:1.8);
+    l.setAttribute('stroke-linecap','round');
+    g.appendChild(l);
+    rays.push({l,cx,cy,ang,r0,r1,i});
+  }
+})();
+$('starTop').setAttribute('d',starD(540,372,24));
+$('starBot').setAttribute('d',starD(540,748,22));
+$('ostarP').setAttribute('d',starD(0,0,16));
+$('divStar').setAttribute('d',starD(540,1372,15));
+
+// leaves (shadow branch)
+(function(){
+  const g=$('leafg'); let html='';
+  const stems=[[ -60,-40, 260,330, 520,560, 34],[ -80,420, 180,560, 380,820, 26],[ 900,-80, 980,180, 1160,420, 20]];
+  stems.forEach((s,si)=>{
+    html+=`<path d="M${s[0]},${s[1]} Q${s[2]},${s[3]} ${s[4]},${s[5]}" stroke="#6d4f30" stroke-width="9" fill="none"/>`;
+    for(let i=0;i<s[6];i++){
+      const u=i/s[6];
+      const x=(1-u)*(1-u)*s[0]+2*(1-u)*u*s[2]+u*u*s[4];
+      const y=(1-u)*(1-u)*s[1]+2*(1-u)*u*s[3]+u*u*s[5];
+      const side=i%2?1:-1, len=46+rnd(i+si*9)*42, rot=(side*55+rnd(i*3+si)*30-15)+ (Math.atan2(s[5]-s[1],s[4]-s[0])*180/Math.PI);
+      html+=`<ellipse cx="${x}" cy="${y}" rx="${len}" ry="${len*0.36}" transform="rotate(${rot} ${x} ${y}) translate(${len*0.9} 0)"/>`;
+    }
+  });
+  g.innerHTML=html;
+})();
+
+// dried gypsophila sprig in corner
+(function(){
+  const g=$('sprigg'); let h='';
+  const branches=[[0,90,150,40,250,120],[0,150,120,170,200,250],[20,0,90,60,190,20],[0,230,80,260,120,330]];
+  branches.forEach((b,bi)=>{
+    h+=`<path d="M${b[0]},${b[1]} Q${b[2]},${b[3]} ${b[4]},${b[5]}" stroke="#8a6a48" stroke-width="2.4" fill="none" opacity=".8"/>`;
+    for(let k=0;k<14;k++){
+      const u=.35+rnd(k+bi*20)*.65;
+      const x=(1-u)*(1-u)*b[0]+2*(1-u)*u*b[2]+u*u*b[4]+ (rnd(k*7+bi)-.5)*60;
+      const y=(1-u)*(1-u)*b[1]+2*(1-u)*u*b[3]+u*u*b[5]+ (rnd(k*11+bi)-.5)*60;
+      const r=4+rnd(k*5+bi*3)*6;
+      h+=`<line x1="${b[0]+(b[4]-b[0])*u*0.8}" y1="${b[1]+(b[5]-b[1])*u*0.8}" x2="${x}" y2="${y}" stroke="#9a7a55" stroke-width="1.2" opacity=".7"/>`;
+      h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#c4a57f" opacity=".9"/><circle cx="${x-1}" cy="${y-1}" r="${r*0.45}" fill="#efdcc0"/>`;
+    }
+  });
+  g.innerHTML=h;
+})();
+
+// dust particles
+const dust=[];
+(function(){
+  const g=$('dustg');
+  for(let i=0;i<46;i++){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    const big=rnd(i*3.3)>.82;
+    c.setAttribute('r', big? 6+rnd(i)*8 : 1.4+rnd(i*1.7)*2.6);
+    c.setAttribute('fill', rnd(i*9)>.5? '#fff6e2':'#e8c88f');
+    if(big) c.setAttribute('filter','url(#lb)');
+    g.appendChild(c);
+    dust.push({c,x:rnd(i*2.1)*1080,y:rnd(i*5.7)*1920,sp:12+rnd(i*4.4)*28,ph:rnd(i*8.8)*6.28,big});
+  }
+})();
+
+// chain lengths
+const chainEls=[...document.querySelectorAll('.cp')];
+chainEls.forEach(p=>{const L=p.getTotalLength();p._L=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+const goldPath=$('gold');
+
+// glint sprite
+$('glint').innerHTML=`<circle r="22" fill="url(#flareG)"/><path d="${starD(0,0,26,.08)}" fill="#fffbef"/>`;
+
+// word letters: gradient positions
+const letters=[...document.querySelectorAll('#word > span')];
+const wordBox=$('word').getBoundingClientRect();
+letters.forEach(s=>{ s._x = s.getBoundingClientRect().left - wordBox.left; });
+const tagWords=[...document.querySelectorAll('#tag span')];
+
+function goldText(s, shimmerX){
+  const off=-s._x;
+  s.style.backgroundImage=
+   `linear-gradient(105deg, rgba(255,255,255,0) ${shimmerX-120}px, rgba(255,248,228,.95) ${shimmerX}px, rgba(255,255,255,0) ${shimmerX+120}px),
+    linear-gradient(180deg, #d2ad6c 0%, #a97d42 38%, #8a6331 55%, #c79f5e 78%, #e7cc93 100%)`;
+  s.style.backgroundSize=`1400px 100%, 1400px 100%`;
+  s.style.backgroundPosition=`${off}px 0, ${off}px 0`;
+}
+
+/* ---------- render ---------- */
+function renderAt(t){
+  // camera: slow push in
+  const cam = 1.0 + 0.045*eIO(clamp(t/DUR));
+  $('cam').style.transform=`scale(${cam})`;
+
+  // background fades up from a warmer, darker start
+  $('bg').style.filter=`brightness(${lerp(.72,1,eOut(P(t,0,1.4)))})`;
+  $('beamg').setAttribute('transform',`translate(${Math.sin(t*.35)*40 - 30 + t*6} ${Math.cos(t*.3)*20})`);
+  $('beams').style.opacity = lerp(0, 1, eOut(P(t,.2,2)));
+  $('leafg').setAttribute('transform',`rotate(${Math.sin(t*.7)*1.4} 0 0) translate(${Math.sin(t*.45)*14} ${Math.cos(t*.5)*8})`);
+  $('leaves').style.opacity = eOut(P(t,0,1.6));
+  $('sprig').style.opacity = eOut(P(t,.3,1.8));
+  $('sprigg').setAttribute('transform',`translate(${lerp(-60,0,eOut(P(t,.3,2.2)))} ${lerp(-40,0,eOut(P(t,.3,2.2)))}) rotate(${Math.sin(t*.9)*1.2} 0 0)`);
+
+  // dust
+  dust.forEach(d=>{
+    const y = ((d.y - t*d.sp) % 1920 + 1920) % 1920;
+    const x = d.x + Math.sin(t*.6+d.ph)*18;
+    d.c.setAttribute('cx',x); d.c.setAttribute('cy',y);
+    const tw = d.big? .25 : (.35+.65*Math.max(0,Math.sin(t*2.2+d.ph)));
+    d.c.setAttribute('opacity', tw*eOut(P(t,.5,2.5)));
+  });
+
+  // ---- flare intro
+  const fl = P(t,.15,1.4);
+  const flareS = fl<.5? eOut(fl*2) : 1-eIO((fl-.5)*2)*.85;
+  $('flare').setAttribute('r', 40+160*flareS);
+  $('flare').setAttribute('opacity', (t<1.6? flareS : .15*Math.max(0,1-P(t,1.6,2.4))) );
+
+  // ---- vertical line draws outward
+  const vl = eOut5(P(t,.7,1.9));
+  $('vUp').setAttribute('y2', 560 - 165*vl);
+  $('vDn').setAttribute('y2', 560 + 165*vl);
+  $('vUp').style.opacity = $('vDn').style.opacity = vl>0?1:0;
+
+  // stars pop
+  [['starTop',1.65,372],['starBot',1.8,748]].forEach(([id,st,cy])=>{
+    const p=P(t,st,st+.55), s=p>0?eBack(p):0;
+    const tw=1+0.12*Math.sin((t-st)*4);
+    $(id).setAttribute('transform',`translate(540 ${cy}) rotate(${(1-eOut(p))*-90}) scale(${s*(p>=1?tw:1)}) translate(-540 ${-cy})`);
+  });
+
+  // sun arc + rays
+  const sa=$('sunArc'); if(!sa._L){sa._L=sa.getTotalLength(); sa.style.strokeDasharray=sa._L;}
+  const sp=eIO(P(t,1.9,2.9));
+  sa.style.strokeDashoffset = sa._L*(1-sp);
+  sa.style.opacity = sp>0?1:0;
+  rays.forEach(r=>{
+    const st=2.35 + Math.abs(r.i-8)*0.045;
+    const p=eOut(P(t,st,st+.5));
+    const pulse = t>4 ? 1+0.04*Math.sin(t*2.4 - r.i*.4) : 1;
+    const r1 = r.r0 + (r.r1-r.r0)*p*pulse;
+    r.l.setAttribute('x1', r.cx + Math.cos(r.ang)*r.r0); r.l.setAttribute('y1', r.cy - Math.sin(r.ang)*r.r0*-1*-1 + 0);
+    r.l.setAttribute('y1', r.cy + Math.sin(r.ang - Math.PI/2 + Math.PI/2)* -r.r0 * -1);
+    // recompute with consistent trig (angle measured from +x axis, y down)
+    const ax=Math.cos(r.ang), ay=Math.sin(r.ang);
+    r.l.setAttribute('x1', r.cx + ax*r.r0); r.l.setAttribute('y1', r.cy + ay*r.r0);
+    r.l.setAttribute('x2', r.cx + ax*r1);   r.l.setAttribute('y2', r.cy + ay*r1);
+    r.l.style.opacity = p;
+  });
+
+  // moon slides in and settles
+  const mp=eOut5(P(t,2.2,3.7));
+  $('moon').setAttribute('transform',`translate(${(1-mp)*140} ${(1-mp)*-30}) rotate(${(1-mp)*-35} 590 560)`);
+  $('moon').style.opacity = mp;
+  const sh = ((t-2.5)*0.35)%1.6 - .3;
+  $('ms1').setAttribute('offset', clamp(sh-.12)); $('ms2').setAttribute('offset', clamp(sh)); $('ms3').setAttribute('offset', clamp(sh+.12));
+
+  // mark breathing + slight lift
+  const lift = eIO(P(t,3.6,4.6));
+  $('markg').setAttribute('transform',`translate(0 ${lift*-6})`);
+
+  // ---- wordmark letters
+  const shimmerX = lerp(-300, 1500, eIO(P(t,5.4,6.9)));
+  const shimmer2 = lerp(-300, 1500, eIO(P(t,11.2,12.6)));
+  letters.forEach((s,i)=>{
+    const st=3.3+i*0.11, p=P(t,st,st+1.0), e=eOut(p);
+    s.style.opacity=e;
+    s.style.transform=`translateY(${(1-e)*40}px) scale(${lerp(1.08,1,e)})`;
+    s.style.filter=`blur(${(1-e)*14}px)`;
+    goldText(s, t<9? shimmerX : shimmer2);
+  });
+  // star inside O
+  const op=P(t,4.4,5.0), os=op>0?eBack(op):0;
+  $('ostar').style.transform=`rotate(${(1-eOut(op))*180 + Math.max(0,t-5)*8}deg) scale(${os*(1+0.15*Math.sin(t*3))})`;
+  $('ostar').style.opacity=clamp(op*3);
+
+  // SEMIJOIAS tracking
+  const sb=eOut5(P(t,4.6,6.2));
+  $('sub').style.opacity=sb;
+  $('sub').style.letterSpacing=`${lerp(1.3,.62,sb)}em`;
+  $('sub').style.paddingLeft=`${lerp(1.3,.62,sb)}em`;
+
+  // ---- tagline word by word
+  tagWords.forEach((w,i)=>{
+    const st = i<5 ? 6.3+i*0.2 : 7.75+(i-5)*0.25;
+    const p=eOut(P(t,st,st+.9));
+    w.style.opacity=p;
+    w.style.transform=`translateY(${(1-p)*26}px)`;
+    w.style.filter=`blur(${(1-p)*10}px)`;
+  });
+  // "a sua." soft emphasis glow
+  const em=P(t,8.2,9.4);
+  $('tag2').style.textShadow=`0 0 ${18*Math.sin(em*Math.PI)}px rgba(230,190,120,${.7*Math.sin(em*Math.PI)})`;
+
+  // ---- divider
+  const dv=eIO(P(t,8.8,9.7));
+  $('divL').setAttribute('x2', 540-130*dv); $('divR').setAttribute('x2', 540+130*dv);
+  $('divL').style.opacity=$('divR').style.opacity=dv>0?1:0;
+  const ds=P(t,9.0,9.6);
+  $('divStar').setAttribute('transform',`translate(540 1372) rotate(${(1-eOut(ds))*-90}) scale(${ds>0?eBack(ds):0}) translate(-540 -1372)`);
+
+  // ---- CTA
+  const cp=eOut(P(t,10.0,11.0));
+  $('cta').style.opacity=cp; $('cta').style.transform=`translateY(${(1-cp)*30}px)`;
+  const shp=P(t,11.4,12.4);
+  document.querySelector('#pill .sheen').style.left = `${lerp(-200,700,eIO(shp))}px`;
+  const shp2=P(t,13.4,14.3);
+  if(t>13) document.querySelector('#pill .sheen').style.left = `${lerp(-200,700,eIO(shp2))}px`;
+  const hp=eOut(P(t,10.5,11.5));
+  $('handle').style.opacity=hp; $('handle').style.transform=`translateY(${(1-hp)*24}px)`;
+  $('handle').style.letterSpacing=`${lerp(.2,.06,hp)}em`;
+
+  // ---- chains draw in
+  const ch = eIO(P(t,1.2,4.2));
+  chainEls.forEach(p=>{ p.style.strokeDashoffset = p._L*(1-ch); });
+  // glint travelling along gold chain
+  const gp = (t-4.2)/2.6;
+  const g=$('glint');
+  if(gp>0){
+    const f = gp%1;
+    const pt = goldPath.getPointAtLength(goldPath._L*(0.05+0.85*f));
+    const a = Math.sin(f*Math.PI);
+    g.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${t*60}) scale(${.5+.6*a})`);
+    g.style.opacity=a;
+  } else g.style.opacity=0;
+
+  // ---- full-frame glare at transition
+  const gl=P(t,9.6,11.0);
+  $('glare').style.backgroundPosition=`${lerp(120,-20,eIO(gl))}% 0`;
+  $('glare').style.opacity = Math.sin(gl*Math.PI)*.9;
+}
+window.renderAt=renderAt;
+window.DUR=DUR;
+renderAt(0);
+</script>
+</body>
+</html>
