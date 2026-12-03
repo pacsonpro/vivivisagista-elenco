@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Silvana Comeron Story</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html,body{margin:0;padding:0;background:#e6ded6;}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#e6ded6;}
+  #cam{position:absolute;inset:0;transform-origin:50% 40%;}
+  .layer{position:absolute;inset:0;}
+  #bg{background:radial-gradient(1200px 1300px at 52% 38%, #f3eee8 0%, #e9e1d9 50%, #d6cbc0 100%);}
+  svg{position:absolute;left:0;top:0;overflow:visible;}
+  #mark{top:50px;}
+  .txt{margin-top:50px;}
+  .txt{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;}
+  #name{top:1150px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:84px;line-height:1;color:#7b6148;}
+  #name span{display:inline-block;}
+  #semi{top:1262px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:62px;color:#7b6148;letter-spacing:.04em;}
+  #cta{top:1452px;}
+  #pill{display:inline-block;padding:22px 52px;border:1.5px solid rgba(122,90,58,.6);border-radius:60px;
+        font-family:'Jost',sans-serif;font-weight:400;font-size:30px;letter-spacing:.32em;color:#6f5236;
+        background:rgba(255,252,248,.35);position:relative;overflow:hidden;}
+  #pill .sheen{position:absolute;top:-20px;bottom:-20px;width:120px;left:-200px;
+        background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-18deg);}
+  #grain{opacity:.06;mix-blend-mode:multiply;}
+  #vig{background:radial-gradient(1100px 1500px at 50% 45%, transparent 55%, rgba(95,70,48,.18) 100%);}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="cam">
+  <div class="layer" id="bg"></div>
+
+  <svg id="beams" width="1080" height="1920">
+    <defs><filter id="bb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38"/></filter></defs>
+    <g filter="url(#bb)" id="beamg" opacity=".6">
+      <rect x="-400" y="260" width="2200" height="140" fill="#fffdf9" transform="rotate(-32 540 960)"/>
+      <rect x="-400" y="600" width="2200" height="70" fill="#fffdf9" transform="rotate(-32 540 960)"/>
+      <rect x="-400" y="1060" width="2200" height="170" fill="#fffdf9" transform="rotate(-32 540 960)"/>
+    </g>
+  </svg>
+
+  <svg id="leaves" width="1080" height="1920">
+    <defs><filter id="lb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+    <g id="leafg" filter="url(#lb)" fill="#5e4632" opacity=".14"></g>
+  </svg>
+
+  <svg id="dust" width="1080" height="1920"><g id="dustg"></g></svg>
+
+  <!-- chains -->
+  <svg id="chains" width="1080" height="1920">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#8d6631"/><stop offset=".25" stop-color="#d9b874"/>
+        <stop offset=".45" stop-color="#9c7339"/><stop offset=".7" stop-color="#f0d79f"/><stop offset="1" stop-color="#a47a3e"/>
+      </linearGradient>
+      <linearGradient id="gRose" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#9a8f86"/><stop offset=".3" stop-color="#f1ede9"/>
+        <stop offset=".55" stop-color="#aaa29b"/><stop offset=".8" stop-color="#fbf9f7"/><stop offset="1" stop-color="#a39a93"/>
+      </linearGradient>
+      <filter id="cs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+      <radialGradient id="flareG"><stop offset="0" stop-color="#fffaf0"/><stop offset=".25" stop-color="#f1dcb5" stop-opacity=".7"/><stop offset="1" stop-color="#e3c99a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g filter="url(#cs)" opacity=".26" transform="translate(10 16)">
+      <path class="cp" d="M 1130 1560 C 990 1690, 880 1750, 730 1790 S 470 1860, 300 1980" stroke="#5e4632" stroke-width="10" fill="none"/>
+      <path class="cp" d="M 1130 1650 C 1010 1760, 920 1810, 790 1845 S 580 1900, 470 1980" stroke="#5e4632" stroke-width="9" fill="none"/>
+    </g>
+    <path class="cp" d="M 1130 1650 C 1010 1760, 920 1810, 790 1845 S 580 1900, 470 1980" stroke="url(#gRose)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path class="cp" d="M 1130 1650 C 1010 1760, 920 1810, 790 1845 S 580 1900, 470 1980" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" fill="none" transform="translate(-1 -2)"/>
+    <path id="gold" class="cp" d="M 1130 1560 C 990 1690, 880 1750, 730 1790 S 470 1860, 300 1980" stroke="url(#gGold)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path class="cp" d="M 1130 1560 C 990 1690, 880 1750, 730 1790 S 470 1860, 300 1980" stroke="#fff4d6" stroke-opacity=".8" stroke-width="1.8" fill="none" transform="translate(-1 -2.5)"/>
+    <g id="glint"></g>
+  </svg>
+
+  <!-- monogram -->
+  <svg id="mark" width="1080" height="1920">
+    <defs>
+      <linearGradient id="mGrad" gradientUnits="userSpaceOnUse" x1="250" y1="350" x2="830" y2="1080">
+        <stop offset="0" stop-color="#8a6843"/>
+        <stop id="m1" offset=".3" stop-color="#7a5a39"/>
+        <stop id="m2" offset=".4" stop-color="#c9a678"/>
+        <stop id="m3" offset=".5" stop-color="#7a5a39"/>
+        <stop offset="1" stop-color="#6e5033"/>
+      </linearGradient>
+      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <circle id="flare" cx="540" cy="700" r="160" fill="url(#flareG)"/>
+    <g id="mono">
+      <g id="monoShadow" filter="url(#soft)" opacity="0" transform="translate(6 12)">
+        <text x="470" y="822" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="560" fill="#5e4632">S</text>
+        <text x="612" y="1012" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="560" fill="#5e4632">C</text>
+      </g>
+      <text id="tS" x="470" y="822" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="560"
+            fill="url(#mGrad)" stroke="#7a5a39" stroke-width="2.5">S</text>
+      <text id="tC" x="612" y="1012" text-anchor="middle" font-family="Cormorant Garamond" font-weight="600" font-size="560"
+            fill="url(#mGrad)" stroke="#7a5a39" stroke-width="2.5">C</text>
+    </g>
+    <g id="lineLeaves" fill="none" stroke="#7d6045" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></g>
+    <!-- divider -->
+    <line id="divL" x1="540" y1="1372" x2="420" y2="1372" stroke="#9a7b58" stroke-width="2"/>
+    <line id="divR" x1="540" y1="1372" x2="660" y2="1372" stroke="#9a7b58" stroke-width="2"/>
+    <path id="divLeaf" fill="#8a6a48"/>
+  </svg>
+
+  <div class="txt" id="name"></div>
+  <div class="txt" id="semi">Semi joias</div>
+  <div class="txt" id="cta"><div id="pill">CONHEÇA A COLEÇÃO<i class="sheen"></i></div></div>
+
+  <div class="layer" id="glare" style="background:linear-gradient(115deg,transparent 40%,rgba(255,250,240,.55) 50%,transparent 60%);background-size:300% 100%;"></div>
+ </div>
+ <div class="layer" id="vig"></div>
+ <svg class="layer" id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+</div>
+
+<script>
+const DUR=15;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eOut5=x=>1-Math.pow(1-x,5);
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rnd(s){s=Math.sin(s*127.1)*43758.5453;return s-Math.floor(s);}
+
+/* line-art leaf: base (x,y), length L, half-width W, angle deg, curl */
+function leafPaths(x,y,L,W,ang,curl=0.12){
+  const a=ang*Math.PI/180, ux=Math.cos(a), uy=Math.sin(a), nx=-uy, ny=ux;
+  const pt=(s,o)=>[x+ux*L*s+nx*W*o, y+uy*L*s+ny*W*o];
+  const tip=pt(1,curl*2);
+  const c1=pt(.35,1.25), c2=pt(.8,.9), c3=pt(.8,-.75), c4=pt(.35,-1.15);
+  const f=p=>p.map(v=>v.toFixed(1)).join(',');
+  const out=`M${f([x,y])} C${f(c1)} ${f(c2)} ${f(tip)} C${f(c3)} ${f(c4)} ${f([x,y])}`;
+  const rib=`M${f(pt(-.12,0))} Q${f(pt(.5,curl))} ${f(pt(.93,curl*1.8))}`;
+  const veins=[];
+  for(let k=1;k<=4;k++){
+    const s=k*.18; const side=(k%2?1:-1);
+    veins.push(`M${f(pt(s,curl*s*1.2))} Q${f(pt(s+.08,side*.45))} ${f(pt(s+.17,side*.7))}`);
+    veins.push(`M${f(pt(s+.05,curl*s*1.2))} Q${f(pt(s+.13,-side*.45))} ${f(pt(s+.22,-side*.62))}`);
+  }
+  return [out,rib,...veins];
+}
+const leafDefs=[
+  // top-right leaf (above C)
+  {x:712,y:612,L:190,W:44,ang:-112,curl:.18,t:1.0},
+  // lower-left branch
+  {x:470,y:960,L:220,W:52,ang:-158,curl:-.15,t:1.35},
+  {x:500,y:1006,L:200,W:40,ang:172,curl:.12,t:1.6},
+];
+const leafEls=[];
+(function(){
+  const g=$('lineLeaves');
+  // stem of lower branch
+  const stem=document.createElementNS(NS,'path');
+  stem.setAttribute('d','M 690 960 Q 560 990 470 960 M 600 985 Q 540 1010 470 1006');
+  g.appendChild(stem); leafEls.push({el:stem,t:1.1,dur:1.0});
+  leafDefs.forEach(d=>{
+    leafPaths(d.x,d.y,d.L,d.W,d.ang,d.curl).forEach((pd,i)=>{
+      const p=document.createElementNS(NS,'path'); p.setAttribute('d',pd);
+      if(i>1) p.setAttribute('stroke-width','1.5');
+      if(i===1) p.setAttribute('stroke-width','1.8');
+      g.appendChild(p); leafEls.push({el:p,t:d.t+(i===0?0:.35+i*.05),dur:i===0?1.3:.6});
+    });
+  });
+  leafEls.forEach(o=>{const L=o.el.getTotalLength();o.L=L;o.el.style.strokeDasharray=L;o.el.style.strokeDashoffset=L;});
+})();
+$('divLeaf').setAttribute('d',leafPaths(540,1372,0,0,0)[0]);
+// small filled leaf diamond on divider
+$('divLeaf').setAttribute('d','M540,1358 Q552,1372 540,1386 Q528,1372 540,1358Z');
+
+// background shadow branches
+(function(){
+  const g=$('leafg'); let h='';
+  const stems=[[-60,-40,260,330,520,560,34],[-80,420,180,560,380,820,26],[900,-80,980,180,1160,420,20]];
+  stems.forEach((s,si)=>{
+    h+=`<path d="M${s[0]},${s[1]} Q${s[2]},${s[3]} ${s[4]},${s[5]}" stroke="#5e4632" stroke-width="9" fill="none"/>`;
+    for(let i=0;i<s[6];i++){
+      const u=i/s[6];
+      const x=(1-u)*(1-u)*s[0]+2*(1-u)*u*s[2]+u*u*s[4], y=(1-u)*(1-u)*s[1]+2*(1-u)*u*s[3]+u*u*s[5];
+      const side=i%2?1:-1,len=46+rnd(i+si*9)*42,rot=(side*55+rnd(i*3+si)*30-15)+Math.atan2(s[5]-s[1],s[4]-s[0])*180/Math.PI;
+      h+=`<ellipse cx="${x}" cy="${y}" rx="${len}" ry="${len*.36}" transform="rotate(${rot} ${x} ${y}) translate(${len*.9} 0)"/>`;
+    }
+  });
+  g.innerHTML=h;
+})();
+
+const dust=[];
+(function(){
+  const g=$('dustg');
+  for(let i=0;i<44;i++){
+    const c=document.createElementNS(NS,'circle'); const big=rnd(i*3.3)>.82;
+    c.setAttribute('r',big?6+rnd(i)*8:1.4+rnd(i*1.7)*2.6);
+    c.setAttribute('fill',rnd(i*9)>.5?'#fffaf2':'#e2c89f');
+    if(big) c.setAttribute('filter','url(#lb)');
+    g.appendChild(c); dust.push({c,x:rnd(i*2.1)*1080,y:rnd(i*5.7)*1920,sp:12+rnd(i*4.4)*28,ph:rnd(i*8.8)*6.28,big});
+  }
+})();
+
+const chainEls=[...document.querySelectorAll('.cp')];
+chainEls.forEach(p=>{p._L=p.getTotalLength();p.style.strokeDasharray=p._L;p.style.strokeDashoffset=p._L;});
+const goldPath=$('gold');
+$('glint').innerHTML=`<circle r="22" fill="url(#flareG)"/><path d="M0,-26 Q2,-2 26,0 Q2,2 0,26 Q-2,2 -26,0 Q-2,-2 0,-26Z" fill="#fffbef"/>`;
+
+// name letters
+const NAME='SILVANA COMERON';
+$('name').innerHTML=[...NAME].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+const letters=[...document.querySelectorAll('#name span')];
+
+const DL=2600; // dash length for monogram outlines
+['tS','tC'].forEach(id=>{$(id).style.strokeDasharray=DL;});
+
+function renderAt(t){
+  $('cam').style.transform=`scale(${1+0.045*eIO(clamp(t/DUR))})`;
+  $('bg').style.filter=`brightness(${lerp(.74,1,eOut(P(t,0,1.4)))})`;
+  $('beamg').setAttribute('transform',`translate(${Math.sin(t*.35)*40-30+t*6} ${Math.cos(t*.3)*20})`);
+  $('beams').style.opacity=eOut(P(t,.2,2));
+  $('leafg').setAttribute('transform',`rotate(${Math.sin(t*.7)*1.4} 0 0) translate(${Math.sin(t*.45)*14} ${Math.cos(t*.5)*8})`);
+  $('leaves').style.opacity=eOut(P(t,0,1.6));
+  dust.forEach(d=>{
+    const y=((d.y-t*d.sp)%1920+1920)%1920, x=d.x+Math.sin(t*.6+d.ph)*18;
+    d.c.setAttribute('cx',x); d.c.setAttribute('cy',y);
+    d.c.setAttribute('opacity',(d.big?.25:(.35+.65*Math.max(0,Math.sin(t*2.2+d.ph))))*eOut(P(t,.5,2.5)));
+  });
+
+  // intro flare
+  const fl=P(t,.1,1.3), fs=fl<.5?eOut(fl*2):1-eIO((fl-.5)*2)*.85;
+  $('flare').setAttribute('r',40+170*fs);
+  $('flare').setAttribute('opacity',t<1.5?fs:.15*Math.max(0,1-P(t,1.5,2.3)));
+
+  // S and C: outline draws, then fill blooms
+  [['tS',.6],['tC',1.3]].forEach(([id,st])=>{
+    const el=$(id), d=eIO(P(t,st,st+2.0)), f=eOut(P(t,st+1.3,st+2.5));
+    el.style.strokeDashoffset=DL*(1-d);
+    el.style.fillOpacity=f;
+    el.style.strokeOpacity=d>0?(1-f*.6):0;
+  });
+  $('monoShadow').setAttribute('opacity',.22*eOut(P(t,2.6,3.8)));
+  // mono gentle settle
+  const ms=eOut(P(t,.6,4));
+  $('mono').setAttribute('transform',`translate(540 700) scale(${lerp(1.04,1,ms)}) translate(-540 -700)`);
+  // shimmer across monogram
+  const sh1=P(t,4.2,5.6), sh2=P(t,11.0,12.4);
+  const so= t<9 ? lerp(-.2,1.2,eIO(sh1)) : lerp(-.2,1.2,eIO(sh2));
+  $('m1').setAttribute('offset',clamp(so-.1)); $('m2').setAttribute('offset',clamp(so)); $('m3').setAttribute('offset',clamp(so+.1));
+
+  // line-art leaves draw
+  leafEls.forEach(o=>{ o.el.style.strokeDashoffset=o.L*(1-eIO(P(t,o.t+1.2,o.t+1.2+o.dur))); o.el.style.opacity=t>o.t+1.2?1:0; });
+  // leaves sway softly once drawn
+  const sw=Math.sin(t*1.1)*1.2*eOut(P(t,3.5,5));
+  $('lineLeaves').setAttribute('transform',`rotate(${sw} 600 900)`);
+
+  // name: letters rise and settle with tracking
+  const tr=eOut5(P(t,4.6,6.6));
+  $('name').style.letterSpacing=`${lerp(.28,.09,tr)}em`;
+  $('name').style.paddingLeft=`${lerp(.28,.09,tr)}em`;
+  letters.forEach((s,i)=>{
+    const st=4.6+Math.abs(i-7)*0.07, p=eOut(P(t,st,st+.9));
+    s.style.opacity=p; s.style.transform=`translateY(${(1-p)*30}px)`; s.style.filter=`blur(${(1-p)*10}px)`;
+  });
+  const sp=eOut(P(t,6.4,7.6));
+  $('semi').style.opacity=sp; $('semi').style.transform=`translateY(${(1-sp)*24}px)`; $('semi').style.filter=`blur(${(1-sp)*8}px)`;
+
+  // divider
+  const dv=eIO(P(t,7.6,8.5));
+  $('divL').setAttribute('x2',540-130*dv); $('divR').setAttribute('x2',540+130*dv);
+  $('divL').style.opacity=$('divR').style.opacity=dv>0?1:0;
+  const dl=P(t,7.9,8.5);
+  $('divLeaf').setAttribute('transform',`translate(540 1372) rotate(${(1-eOut(dl))*-90}) scale(${dl>0?eBack(dl):0}) translate(-540 -1372)`);
+
+  // CTA
+  const cp=eOut(P(t,9.6,10.6));
+  $('cta').style.opacity=cp; $('cta').style.transform=`translateY(${(1-cp)*30}px)`;
+  const sheen=document.querySelector('#pill .sheen');
+  sheen.style.left=`${lerp(-200,700, t<13?eIO(P(t,11.2,12.2)):eIO(P(t,13.4,14.3)))}px`;
+
+  // chains
+  const ch=eIO(P(t,1.2,4.2));
+  chainEls.forEach(p=>{p.style.strokeDashoffset=p._L*(1-ch);});
+  const gp=(t-4.2)/2.6, g=$('glint');
+  if(gp>0){const f=gp%1, pt=goldPath.getPointAtLength(goldPath._L*(.05+.85*f)), a=Math.sin(f*Math.PI);
+    g.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${t*60}) scale(${.5+.6*a})`); g.style.opacity=a;}
+  else g.style.opacity=0;
+
+  // glare
+  const gl=P(t,8.9,10.3);
+  $('glare').style.backgroundPosition=`${lerp(120,-20,eIO(gl))}% 0`;
+  $('glare').style.opacity=Math.sin(gl*Math.PI)*.9;
+}
+window.renderAt=renderAt; window.DUR=DUR;
+renderAt(0);
+</script>
+</body>
+</html>
